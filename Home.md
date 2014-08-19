@@ -275,9 +275,15 @@ Font can be added with **[GLCD Font Creator](http://www.mikroe.com/glcd-font-cre
 * Add 4 bytes between the definition & first character definition data line (width, height, offset, characters):
 
 ```c++
-    const uint8_t Terminal6x8[] PROGMEM = {
+    const uint8_t FontName[] PROGMEM = {
         0x06, 0x08, 0x20, 0x60,  // width = 6, height = 8, offset = 32 (space), characters = 96 (32 - 127)***
         0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // Code for char  
+```
+
+* Add a external reference in your Arduino sketch pointing to the font:
+
+```c++
+    extern uint8_t FontName[];
 ```
 
 ## Color Reference
