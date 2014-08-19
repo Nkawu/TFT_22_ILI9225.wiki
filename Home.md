@@ -288,4 +288,4 @@ Font can be added with **[GLCD Font Creator](http://www.mikroe.com/glcd-font-cre
 
 ## Color Reference
 
-<img src="https://raw.githubusercontent.com/JohanCronje/TFT_22_ILI9225/master/images/colors.png" alt="Colors" width="500">
+<img src="https://raw.githubusercontent.com/JohanCronje/TFT_22_ILI9225/master/images/color.png" alt="Colors" width="500">
