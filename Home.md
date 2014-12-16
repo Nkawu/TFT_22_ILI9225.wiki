@@ -11,6 +11,8 @@ ILI9341 driver.
 <img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_front.jpg" alt="Front" width="300">
 <img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_back.jpg" alt="Back" width="300">
 
+<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_dimensions.png" alt="Diemnsions" width="300">
+
 ## Installation
 
 * Click the **Download ZIP** button on the right to download **TFT_22_ILI9225-master.zip**
