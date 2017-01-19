@@ -85,20 +85,6 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 		uint8_t getOrientation(void); 
 ```
 
-##### fontX
-```c++
-		/// Font size, x-axis
-		/// @return	horizontal size of current font, in pixels
-		uint8_t fontX(void);
-```
-
-##### fontY
-```c++
-		/// Font size, y-axis
-		/// @return	vertical size of current font, in pixels
-		uint8_t fontY(void); 
-```
-
 ##### maxX
 ```c++
 		/// Screen size, x-axis
