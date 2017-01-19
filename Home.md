@@ -355,7 +355,7 @@ Font can be added with **[GLCD Font Creator](http://www.mikroe.com/glcd-font-cre
     extern uint8_t FontName[];
 ```
 
-Adafruit has information on generating fonts for their GFX library which may work: [Adafruit GFX Graphics Library: Using Fonts](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts)
+*NOTE:* Adafruit has information on generating fonts for their GFX library which may work: [Adafruit GFX Graphics Library: Using Fonts](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts)
 
 > *DISCLAIMER:* I have not tried this method yet
 
