@@ -30,11 +30,11 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 4 | NC | No Connection | 
 5 | NC | No Connection | 
 6 | LED | LED Backlight | 3 | Can be any open digital pin or directly to +5V
-7 | CLK | CLK | 13 | SCK
-8 | SDI | SDI | 11 | MOSI
-9 | RS | RS | 9 | Can be any open digital pin
+7 | CLK | SPI Clock | 13 | SCK
+8 | SDI | SPI MOSI | 11 | MOSI
+9 | RS | SPI Data/Command Select | 9 | Can be any open digital pin
 10 | RST | Reset | 8 |  Can be any open digital pin
-11 | CS | CS | 10 | SS
+11 | CS | SPI Chip Select | 10 | SS
 
 ## Method Reference
 
