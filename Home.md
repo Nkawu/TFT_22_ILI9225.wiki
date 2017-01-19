@@ -1,5 +1,11 @@
 # TFT_22_ILI9225
 
+* [Installation](#installation)
+* [Connecting TFT to an Arduino](#connecting-tft-to-an-arduino)
+* [Method Reference](#method-reference)
+* [Standard Fonts](#standard-fonts)
+* [Color Reference](#color-reference)
+
 ## Introduction
 
 This is a library for the ILI9225 TFT display products, forked from the screen_4D_22_library library.
@@ -23,7 +29,7 @@ ILI9341 driver.
 ## Connecting TFT to an Arduino
 
 TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
------------- | ------------- | ------------- | ------------- | -------------
+:-----: | :------------ | :---------- | :---------------: | :----------------
 1 | VCC | +5V Supply | 
 2 | GND | Ground | 
 3 | GND | Ground | 
@@ -37,6 +43,35 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 11 | CS | SPI Chip Select | 10 | SS
 
 ## Method Reference
+
+| function | Description |
+| :---- | :---- |
+| [begin](#begin) | Initialization |
+| [clear](#clear) | Clear the screen |
+| [invert](#invert) | Invert screen |
+| [setBacklight](#setBacklight) | Switch backlight on or off |
+| [setDisplay](#setDisplay) | Switch display on or off |
+| [setOrientation](#setOrientation) | Set orientation |
+| [getOrientation](#getOrientation) | Get orientation |
+| [maxX](#maxX) | Screen size, x-axis |
+| [maxY](#maxY) | Screen size, y-axis |
+| [drawCircle](#drawCircle) | Draw circle |
+| [fillCircle](#fillCircle) | Draw solid circle |
+| [setBackgroundColor](#setBackgroundColor) | Set background color |
+| [drawLine](#drawLine) | Draw line, rectangle coordinates |
+| [drawRectangle](#drawRectangle) | Draw rectangle, rectangle coordinates |
+| [fillRectangle](#fillRectangle) | Draw solid rectangle, rectangle coordinates |
+| [drawPixel](#drawPixel) | Draw pixel |
+| [drawText](#drawText) | Draw ASCII Text (pixel coordinates) |
+| [setColor](#setColor) | Calculate 16-bit color from 8-bit Red-Green-Blue components |
+| [splitColor](#splitColor) | Calculate 8-bit Red-Green-Blue components from 16-bit color |
+| [drawTriangle](#drawTriangle) | Draw triangle, triangle coordinates |
+| [fillTriangle](#fillTriangle) | Draw solid triangle, triangle coordinates |
+| [setFont](#setFont) | Set current font |
+| [drawChar](#drawChar) | Draw single character (pixel coordinates) |
+| [drawBitmap](#drawBitmap) | Draw bitmap |
+| [drawXBitmap](#drawXBitmap) | Draw XBitMap Files (*.xbm), exported from GIMP |
+
 
 ##### begin
 ```c++
@@ -242,6 +277,52 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 		/// @param	color 16-bit color, default=white
 		uint16_t drawChar(uint16_t x, uint16_t y, uint16_t ch, uint16_t color = COLOR_WHITE);
 ```
+
+##### drawBitmap
+
+> Image2Code is a small java utility to convert images into a byte array that can be used as a bitmap with the drawBitmap methods: https://github.com/ehubin/Adafruit-GFX-Library/tree/master/Img2Code
+
+```c++
+        /// Draw bitmap
+        /// @param  x point coordinate, x-axis
+        /// @param  y point coordinate, y-axis
+        /// @param  bitmap 
+        /// @param  w width
+        /// @param  h height
+        /// @param  color 16-bit color, default=white
+        /// @param  bg 16-bit color, background
+
+        // Draw a 1-bit image (bitmap) at the specified (x,y) position from the
+        // provided bitmap buffer (must be PROGMEM memory) using the specified
+        // foreground color (unset bits are transparent).
+        void drawBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color);
+
+        // Draw a 1-bit image (bitmap) at the specified (x,y) position from the
+        // provided bitmap buffer (must be PROGMEM memory) using the specified
+        // foreground (for set bits) and background (for clear bits) colors.
+        void drawBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color, uint16_t bg);
+
+        // drawBitmap() variant for RAM-resident (not PROGMEM) bitmaps.
+        void drawBitmap(int16_t x, int16_t y, uint8_t *bitmap, int16_t w, int16_t h, uint16_t color);
+
+        // drawBitmap() variant w/background for RAM-resident (not PROGMEM) bitmaps.
+        void drawBitmap(int16_t x, int16_t y, uint8_t *bitmap, int16_t w, int16_t h, uint16_t color, uint16_t bg);
+```
+
+##### drawXBitmap
+> Usage: Export from GIMP to *.xbm, rename *.xbm to *.c and open in editor. C Array can be directly used with this function. For more details: https://github.com/adafruit/Adafruit-GFX-Library/pull/31
+
+```c++
+        /// Draw XBitMap Files (*.xbm), exported from GIMP
+        /// @param  x point coordinate, x-axis
+        /// @param  y point coordinate, y-axis
+        /// @param  bitmap 
+        /// @param  w width
+        /// @param  h height
+        /// @param  color 16-bit color, default=white
+        void drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color);
+```
+
 ## Standard Fonts
 
 Font Name | Width (pixels) | Height (pixels) | Offset (start char) | Number of chars
@@ -273,6 +354,10 @@ Font can be added with **[GLCD Font Creator](http://www.mikroe.com/glcd-font-cre
 ```c++
     extern uint8_t FontName[];
 ```
+
+Adafruit has information on generating fonts for their GFX library which may work: [Adafruit GFX Graphics Library: Using Fonts](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts)
+
+> *DISCLAIMER:* I have not tried this method yet
 
 ## Color Reference
 
