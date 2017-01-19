@@ -49,28 +49,28 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 | [begin](#begin) | Initialization |
 | [clear](#clear) | Clear the screen |
 | [invert](#invert) | Invert screen |
-| [setBacklight](#setBacklight) | Switch backlight on or off |
-| [setDisplay](#setDisplay) | Switch display on or off |
-| [setOrientation](#setOrientation) | Set orientation |
-| [getOrientation](#getOrientation) | Get orientation |
-| [maxX](#maxX) | Screen size, x-axis |
-| [maxY](#maxY) | Screen size, y-axis |
-| [drawCircle](#drawCircle) | Draw circle |
-| [fillCircle](#fillCircle) | Draw solid circle |
-| [setBackgroundColor](#setBackgroundColor) | Set background color |
-| [drawLine](#drawLine) | Draw line, rectangle coordinates |
-| [drawRectangle](#drawRectangle) | Draw rectangle, rectangle coordinates |
-| [fillRectangle](#fillRectangle) | Draw solid rectangle, rectangle coordinates |
-| [drawPixel](#drawPixel) | Draw pixel |
-| [drawText](#drawText) | Draw ASCII Text (pixel coordinates) |
-| [setColor](#setColor) | Calculate 16-bit color from 8-bit Red-Green-Blue components |
-| [splitColor](#splitColor) | Calculate 8-bit Red-Green-Blue components from 16-bit color |
-| [drawTriangle](#drawTriangle) | Draw triangle, triangle coordinates |
-| [fillTriangle](#fillTriangle) | Draw solid triangle, triangle coordinates |
-| [setFont](#setFont) | Set current font |
-| [drawChar](#drawChar) | Draw single character (pixel coordinates) |
-| [drawBitmap](#drawBitmap) | Draw bitmap |
-| [drawXBitmap](#drawXBitmap) | Draw XBitMap Files (*.xbm), exported from GIMP |
+| [setBacklight](#setbacklight) | Switch backlight on or off |
+| [setDisplay](#setdisplay) | Switch display on or off |
+| [setOrientation](#setorientation) | Set orientation |
+| [getOrientation](#getorientation) | Get orientation |
+| [maxX](#maxx) | Screen size, x-axis |
+| [maxY](#maxy) | Screen size, y-axis |
+| [drawCircle](#drawcircle) | Draw circle |
+| [fillCircle](#fillcircle) | Draw solid circle |
+| [setBackgroundColor](#setbackgroundcolor) | Set background color |
+| [drawLine](#drawline) | Draw line, rectangle coordinates |
+| [drawRectangle](#drawrectangle) | Draw rectangle, rectangle coordinates |
+| [fillRectangle](#fillrectangle) | Draw solid rectangle, rectangle coordinates |
+| [drawPixel](#drawpixel) | Draw pixel |
+| [drawText](#drawtext) | Draw ASCII Text (pixel coordinates) |
+| [setColor](#setcolor) | Calculate 16-bit color from 8-bit Red-Green-Blue components |
+| [splitColor](#splitcolor) | Calculate 8-bit Red-Green-Blue components from 16-bit color |
+| [drawTriangle](#drawtriangle) | Draw triangle, triangle coordinates |
+| [fillTriangle](#filltriangle) | Draw solid triangle, triangle coordinates |
+| [setFont](#setfont) | Set current font |
+| [drawChar](#drawchar) | Draw single character (pixel coordinates) |
+| [drawBitmap](#drawbitmap) | Draw bitmap |
+| [drawXBitmap](#drawxbitmap) | Draw XBitMap Files (*.xbm), exported from GIMP |
 
 
 ##### begin
