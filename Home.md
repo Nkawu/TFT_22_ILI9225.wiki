@@ -50,7 +50,7 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 | [clear](#clear) | Clear the screen |
 | [invert](#invert) | Invert screen |
 | [setBacklight](#setbacklight) | Switch backlight on or off |
-| [setBacklightBrightness](#setbacklightBrightness) | Set backlight brightness 0-255 |
+| [setBacklightBrightness](#setBacklightBrightness) | Set backlight brightness 0-255 |
 | [setDisplay](#setdisplay) | Switch display on or off |
 | [setOrientation](#setorientation) | Set orientation |
 | [getOrientation](#getorientation) | Get orientation |
