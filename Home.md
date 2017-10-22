@@ -35,7 +35,7 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 3 | GND | Ground | 
 4 | NC | No Connection | 
 5 | NC | No Connection | 
-6 | LED | LED Backlight | 3 | Can be any open digital pin or directly to +5V
+6 | LED | LED Backlight | 3 | Can be any open digital pin or directly to +5V. For brightness control use any PWM pin
 7 | CLK | SPI Clock | 13 | SCK
 8 | SDI | SPI MOSI | 11 | MOSI
 9 | RS | SPI Data/Command Select | 9 | Can be any open digital pin
