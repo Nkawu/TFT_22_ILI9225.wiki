@@ -3,7 +3,8 @@
 * [Installation](#installation)
 * [Connecting TFT to an Arduino](#connecting-tft-to-an-arduino)
 * [Method Reference](#method-reference)
-* [Standard Fonts](#standard-fonts)
+* [Standard (Monospace) Fonts](#standard-fonts)
+* [GFX (Proportional) Fonts](#gfx-fonts)
 * [Color Reference](#color-reference)
 
 ## Introduction
@@ -21,6 +22,17 @@ ILI9341 driver.
 
 ## Installation
 
+**Arduino Library Manager:**
+* In the Arduino IDE menu, select:
+* Sketch
+* Include Library
+* Manage Libraries...
+* In the resulting **Library Manager** dialog:
+* Enter **"9225"** in the search filter field *(Filter your search...)*
+* Select **TFT_22_ILI9225"** in the list
+* Click the **Install** button
+
+***Direct Install:***
 * Click the **Download ZIP** button on the right to download **TFT_22_ILI9225-master.zip**
 * Extract the ZIP file to the library folder your *arduinosketchfolder*/libraries/ folder. You may need to create the libraries subfolder if it's your first library.
 * Rename the uncompressed folder from **TFT_22_ILI9225-master** to **TFT_22_ILI9225**
@@ -72,7 +84,10 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 | [drawChar](#drawchar) | Draw single character (pixel coordinates) |
 | [drawBitmap](#drawbitmap) | Draw bitmap |
 | [drawXBitmap](#drawxbitmap) | Draw XBitMap Files (*.xbm), exported from GIMP |
-
+| [setGFXFont](#setgfxfont) | Set current GFX font |
+| [drawGFXText](#drawgfxtext) | Draw a string with the current GFX font |
+| [getGFXTextExtent](#getgfxtextextent) | Get the width & height of a text string with the current GFX font |
+| [drawGFXChar](#drawgfxchar) | Draw a single character with the current GFX font |
 
 ##### begin
 ```c++
@@ -283,12 +298,13 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 		/// @param	y point coordinate, y-axis
 		/// @param	ch ASCII character
 		/// @param	color 16-bit color, default=white
+        /// @return   width of character in display pixels
 		uint16_t drawChar(uint16_t x, uint16_t y, uint16_t ch, uint16_t color = COLOR_WHITE);
 ```
 
 ##### drawBitmap
 
-> Image2Code is a small java utility to convert images into a byte array that can be used as a bitmap with the drawBitmap methods: https://github.com/ehubin/Adafruit-GFX-Library/tree/master/Img2Code
+Image2Code is a small java utility to convert images into a byte array that can be used as a bitmap with the drawBitmap methods: [Img2Code](https://github.com/ehubin/Adafruit-GFX-Library/tree/master/Img2Code)
 
 ```c++
         /// Draw bitmap
@@ -318,7 +334,7 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 ```
 
 ##### drawXBitmap
-> Usage: Export from GIMP to *.xbm, rename *.xbm to *.c and open in editor. C Array can be directly used with this function. For more details: https://github.com/adafruit/Adafruit-GFX-Library/pull/31
+*Usage:* Export from GIMP to *.xbm, rename *.xbm to *.c and open in editor. C Array can be directly used with this function. For more details: [Add XBitmap support (direct usage GIMP *.xbm files)](https://github.com/adafruit/Adafruit-GFX-Library/pull/31)
 
 ```c++
         /// Draw XBitMap Files (*.xbm), exported from GIMP
@@ -329,6 +345,45 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
         /// @param  h height
         /// @param  color 16-bit color, default=white
         void drawXBitmap(int16_t x, int16_t y, const uint8_t *bitmap, int16_t w, int16_t h, uint16_t color);
+```
+
+##### setGFXFont
+```c++
+        /// Set current GFX font
+        /// @param    f GFX font name defined in include file
+        void setGFXFont(const GFXfont *f = NULL);
+```
+
+##### drawGFXText
+```c++
+        /// Draw a string with the current GFX font
+        /// @param    x point coordinate, x-axis
+        /// @param    y point coordinate, y-axis
+        /// @param    s string to print
+        /// @param    color 16-bit color
+        void drawGFXText(int16_t x, int16_t y, String s, uint16_t color);
+```
+
+##### getGFXTextExtent
+```c++
+        /// Get the width & height of a text string with the current GFX font
+        /// @param    str string to analyze
+        /// @param    x point coordinate, x-axis
+        /// @param    y point coordinate, y-axis
+        /// @param    w width in pixels of string 
+        /// @param    h height in pixels of string
+        void getGFXTextExtent(String str, int16_t x, int16_t y, int16_t *w, int16_t *h);
+```
+
+##### drawGFXChar
+```c++
+        /// Draw a single character with the current GFX font
+        /// @param    x point coordinate, x-axis
+        /// @param    y point coordinate, y-axis
+        /// @param    c character to draw
+        /// @param    color 16-bit color
+        /// @return   width of character in display pixels
+        uint16_t drawGFXChar(int16_t x, int16_t y, unsigned char c, uint16_t color);
 ```
 
 ## Standard Fonts
@@ -363,7 +418,31 @@ Font can be added with **[GLCD Font Creator](http://www.mikroe.com/glcd-font-cre
     extern uint8_t FontName[];
 ```
 
-**NOTE:** Adafruit has information on generating fonts for their GFX library which may work: [Adafruit GFX Graphics Library: Using Fonts](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts). *DISCLAIMER:* I have not tried this method yet.
+## GFX Fonts
+
+Adafruit has information on generating fonts for their GFX library which will work with this library: [Adafruit GFX Graphics Library: Using Fonts](https://learn.adafruit.com/adafruit-gfx-graphics-library/using-fonts).
+
+Several fonts are included in the *fonts* folder of the library source code folder.
+
+* Include the font include file in your Arduino sketch
+
+```c++
+    #include <../fonts/FreeSans12pt7b.h>
+```
+
+* Select the font to use it
+
+```c++
+    tft.setGFXFont(&FreeSans12pt7b);
+```
+
+* These fonts are dimensioned from the *LOWER LEFT* corner, so you will have to move your *y* position down an appropriate amount. This can be done by determining the string you are printing's dimensions
+
+```c++
+    tft.getGFXTextExtent("AbCd", x, y, &w, &h);
+    y = h; // Move the origin point down the height of the printed string
+    tft.drawGFXText(x, y, "AbCd", COLOR_RED);
+```
 
 ## Color Reference
 
