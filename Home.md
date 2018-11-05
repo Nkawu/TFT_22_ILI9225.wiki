@@ -54,6 +54,12 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 10 | RST | Reset | 8 |  Can be any open digital pin
 11 | CS | SPI Chip Select | 10 | SS
 
+### Alternate pin layout
+
+There are versions of this module (pictured below) that have a different pinout, please pay attention to the pin labels and change connections as required.
+
+<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_back_variant.jpg" alt="Alternate" width="480">
+
 ## Method Reference
 
 | function | Description |
