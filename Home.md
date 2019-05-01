@@ -15,8 +15,7 @@ This library works with the ILI9225 based 2.2" 176x220 TFT LCD shields commonly 
 that there is a commonly available 2.2" 240x320 TFT module very similar in appearance but using the
 ILI9341 driver.
 
-<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_front.jpg" alt="Front" width="300">
-<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_back.jpg" alt="Back" width="300">
+[[https://github.com/Nkawu/TFT_22_ILI9225/blob/master/images/ILI9225_TFT.jpg|alt=ILI9225]]
 
 <img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_dimensions.jpg" alt="Dimensions" width="600">
 
