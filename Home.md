@@ -15,9 +15,9 @@ This library works with the ILI9225 based 2.2" 176x220 TFT LCD shields commonly 
 that there is a commonly available 2.2" 240x320 TFT module very similar in appearance but using the
 ILI9341 driver.
 
-[[https://github.com/Nkawu/TFT_22_ILI9225/blob/master/images/ILI9225_TFT.jpg|alt=ILI9225]]
+[[https://github.com/Nkawu/TFT_22_ILI9225/blob/master/images/ILI9225_TFT.jpg|alt=Board Front Back]]
 
-<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_dimensions.jpg" alt="Dimensions" width="600">
+[[https://github.com/Nkawu/TFT_22_ILI9225/blob/master/images/ILI9225_TFT_dimensions.jpg|Dimensions]]
 
 ## Installation
 
@@ -57,7 +57,8 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 
 There are versions of this module (pictured below) that have a different pinout, please pay attention to the pin labels and change connections as required.
 
-<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/ILI9225_TFT_back_variant.jpg" alt="Alternate" width="480">
+[[https://github.com/Nkawu/TFT_22_ILI9225/blob/master/images/ILI9225_TFT_back_variant.jpg|Alternate]]
+
 
 ## Method Reference
 
@@ -451,4 +452,4 @@ Several fonts are included in the *fonts* folder of the library source code fold
 
 ## Color Reference
 
-<img src="https://raw.githubusercontent.com/Nkawu/TFT_22_ILI9225/master/images/color.png" alt="Colors">
+[[https://github.com/Nkawu/TFT_22_ILI9225/blob/master/images/color.png|Colors]]
