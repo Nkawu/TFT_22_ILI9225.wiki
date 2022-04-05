@@ -42,7 +42,7 @@ ILI9341 driver.
 TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 :-----: | :------------ | :---------- | :---------------: | :----------------
 1 | VCC | +5V Supply | 
-2 | GND | Ground | 
+2 | GND | Ground | | Only one ground has to be used
 3 | GND | Ground | 
 4 | NC | No Connection | 
 5 | NC | No Connection | 
@@ -52,6 +52,22 @@ TFT Pin | TFT Pin Label | Description | Arduino Pin (Uno) | Arduino Pin Label
 9 | RS | SPI Data/Command Select | 9 | Can be any open digital pin
 10 | RST | Reset | 8 |  Can be any open digital pin
 11 | CS | SPI Chip Select | 10 | SS
+
+## Connecting TFT to an ESP32
+
+TFT Pin | TFT Pin Label | Description | ESP32 Pin (WROOM32) | ESP32 Pin Label
+:-----: | :------------ | :---------- | :---------------: | :----------------
+1 | VCC | +5V Supply | 5V | Note that this has to be +5V
+2 | GND | Ground | GND | Only one ground has to be used
+3 | GND | Ground | GND
+4 | NC | No Connection | 
+5 | NC | No Connection | 
+6 | LED | LED Backlight | 5V | Use 5V, brightness control support to be confirmed
+7 | CLK | SPI Clock | 14 | HSPI-SCK
+8 | SDI | SPI MOSI | 13 | HSPI-MOSI
+9 | RS | SPI Data/Command Select | 25 | Can be any open digital pin
+10 | RST | Reset | 26 |  Can be any open digital pin
+11 | CS | SPI Chip Select | 15 | HSPI-SS0
 
 ### Alternate pin layout
 
